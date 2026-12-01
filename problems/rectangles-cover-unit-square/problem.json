@@ -12,7 +12,7 @@
     "source": "google-deepmind/formal-conjectures",
     "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
     "file": "upstream/FormalConjectures/Mathoverflow/34145.lean",
-    "module": "FormalConjectures.Mathoverflow.34145"
+    "module": "FormalConjectures.Mathoverflow.\u00ab34145\u00bb"
   },
   "targets": [
     {

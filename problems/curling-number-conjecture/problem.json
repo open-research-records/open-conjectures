@@ -12,7 +12,7 @@
     "source": "google-deepmind/formal-conjectures",
     "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
     "file": "upstream/FormalConjectures/Arxiv/0912.2382/CurlingNumberConjecture.lean",
-    "module": "FormalConjectures.Arxiv.0912.2382.CurlingNumberConjecture"
+    "module": "FormalConjectures.Arxiv.\u00ab0912.2382\u00bb.CurlingNumberConjecture"
   },
   "targets": [
     {
