@@ -1,32 +1,43 @@
-"""Build every problem's trusted Challenge statement, catching a wrong module or theorem name.
+"""Elaborate every problem's target statement, catching a wrong module or theorem name.
 
     python -m checker.targets [problems/<id> ...]
 
-For each target of each problem this writes `Challenge.lean` exactly as a submission's check does
-(checker/challenge.py) and runs `lake build Challenge`, which elaborates the target's type. A typo in
-a problem's `statement.module` or in a target's `type` fails here, on the default branch, instead of
-in every contributor's pull request. Needs the built .lake directory (warm-cache.yml restores it).
+Each target becomes one `example : <target type> := sorry` line in a single `Targets.lean` that
+imports every problem's statement module; `lake env lean Targets.lean` elaborates all of them in one
+pass (much faster than building a Challenge per problem, and the target type is the same expression
+checker/challenge.py writes). A typo in a problem's `statement.module` or in a target's `type` fails
+here, on the default branch, instead of in every contributor's pull request.
 
-Exit 0: every target elaborated. 1: at least one did not; its error is printed.
+Needs the built .lake directory (warm-cache.yml restores it).
+
+Exit 0: every target elaborated. 1: at least one did not; the failing problem and its error print.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
 
-from .challenge import challenge_source
 from .problems import REPO_ROOT, all_problems, load
 
-CHALLENGE = REPO_ROOT / "Challenge.lean"
+TARGETS = REPO_ROOT / "Targets.lean"
+ERROR = re.compile(r"^Targets\.lean:(\d+):\d+: error", re.MULTILINE)
 
 
-def build(problem: dict, theorem: str) -> tuple[bool, str]:
-    CHALLENGE.write_text(challenge_source(problem, theorem))
-    done = subprocess.run(["lake", "build", "Challenge"], cwd=REPO_ROOT, capture_output=True, text=True)
-    return done.returncode == 0, (done.stdout + done.stderr)[-3000:]
+def source(problems: list[dict]) -> tuple[str, list[tuple[int, str, str]]]:
+    """The Lean file, and for each example line the (line, problem id, theorem) it checks."""
+    modules = sorted({p["statement"]["module"] for p in problems})
+    lines = [f"import {m}" for m in modules] + [""]
+    where: list[tuple[int, str, str]] = []
+    for p in problems:
+        for t in p["targets"]:
+            lines.append(f"-- {p['id']} {t['theorem']}")
+            lines.append(f"example : {t['type']} := sorry")
+            where.append((len(lines), p["id"], t["theorem"]))
+    return "\n".join(lines) + "\n", where
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,17 +45,21 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("problem", nargs="*", type=Path, help="problems/<id> directories (default: all)")
     args = a.parse_args(argv)
     problems = [load(p) for p in args.problem] if args.problem else all_problems()
-    bad = 0
-    for p in problems:
-        for t in p["targets"]:
-            ok, log = build(p, t["theorem"])
-            print(f"{'ok  ' if ok else 'FAIL'} {p['id']} {t['theorem']}")
-            if not ok:
-                bad += 1
-                print(log, file=sys.stderr)
-    CHALLENGE.unlink(missing_ok=True)
-    print(f"{len(problems)} problems, {bad} target(s) did not elaborate", file=sys.stderr)
-    return 1 if bad else 0
+    text, where = source(problems)
+    TARGETS.write_text(text)
+    try:
+        done = subprocess.run(["lake", "env", "lean", TARGETS.name], cwd=REPO_ROOT, capture_output=True, text=True)
+    finally:
+        TARGETS.unlink(missing_ok=True)
+    out = done.stdout + done.stderr
+    failed_lines = {int(m.group(1)) for m in ERROR.finditer(out)}
+    by_line = {line: (pid, theorem) for line, pid, theorem in where}
+    failed = sorted({by_line[line][0] for line in failed_lines if line in by_line})
+    print(f"{len(problems)} problems, {len(where)} targets, {len(failed)} failed")
+    if failed:
+        print(out[-6000:], file=sys.stderr)
+        print("failed: " + ", ".join(failed), file=sys.stderr)
+    return 1 if failed or done.returncode != 0 else 0
 
 
 if __name__ == "__main__":
