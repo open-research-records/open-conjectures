@@ -1,6 +1,6 @@
 # Open problems stated in Lean
 
-Thirty-nine open problems across mathematics and quantum information, from
+Thirty-six open problems across mathematics and quantum information, from
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures), each with a Lean 4
 statement. Anyone can submit a proof, or a disproof where one settles the problem, by pull request;
 GitHub Actions in this repository checks it against the pinned statement and reports whether the
@@ -43,14 +43,13 @@ must accept a term of that exact type.
 | id | problem | target | disproof accepted |
 |---|---|---|---|
 | [abc-conjecture](https://en.wikipedia.org/wiki/Abc_conjecture) | The abc conjecture | `solution`: `type_of% @ABC.abc`<br>`disproof`: `¬ (type_of% @ABC.abc)` | yes |
-| [ame-8-4](https://oqp.iqoqi.oeaw.ac.at) | An AME(8,4) state | `solution`: `type_of% @OpenQuantumProblem35.ame_8_4_open`<br>`disproof`: `¬ (type_of% @OpenQuantumProblem35.ame_8_4_open)` | yes |
+| [ame-8-4](https://oqp.iqoqi.oeaw.ac.at/existence-of-absolutely-maximally-entangled-pure-states) | An AME(8,4) state | `solution`: `type_of% @OpenQuantumProblem35.ame_8_4_open`<br>`disproof`: `¬ (type_of% @OpenQuantumProblem35.ame_8_4_open)` | yes |
 | [bing-borsuk-conjecture](https://en.wikipedia.org/wiki/Bing%E2%80%93Borsuk_conjecture) | The Bing-Borsuk conjecture | `solution`: `type_of% @BingBorsuk.bing_borsuk_conjecture`<br>`disproof`: `¬ (type_of% @BingBorsuk.bing_borsuk_conjecture)` | yes |
-| [bloch-constant](https://en.wikipedia.org/wiki/Bloch%27s_theorem_(complex_analysis)) | The exact Bloch constant | `solution`: `type_of% @Bloch.blochConstant_exact_value`<br>`disproof`: `¬ (type_of% @Bloch.blochConstant_exact_value)` | yes |
 | [carmichael-totient](https://en.wikipedia.org/wiki/Carmichael%27s_totient_function_conjecture) | Carmichael's totient conjecture | `solution`: `type_of% @CarmichaelTotient.charmichaelTotient`<br>`disproof`: `¬ (type_of% @CarmichaelTotient.charmichaelTotient)` | yes |
 | [cerny-conjecture](https://en.wikipedia.org/wiki/Synchronizing_word) | Cerny's conjecture | `solution`: `type_of% @CernyConjecture.cerny_conjecture`<br>`disproof`: `¬ (type_of% @CernyConjecture.cerny_conjecture)` | yes |
 | [curling-number-conjecture](https://arxiv.org/abs/0912.2382) | The curling number conjecture | `solution`: `type_of% @Arxiv.«0912.2382».curling_number_conjecture`<br>`disproof`: `¬ (type_of% @Arxiv.«0912.2382».curling_number_conjecture)` | yes |
 | [euclid-numbers](https://en.wikipedia.org/wiki/Euclid_number) | Infinitely many prime Euclid numbers | `solution`: `type_of% @EuclidNumbers.infinite_prime_euclid_numbers`<br>`disproof`: `¬ (type_of% @EuclidNumbers.infinite_prime_euclid_numbers)` | yes |
-| [gerstenhaber-three-matrices](https://doi.org/10.2307/1970336) | Gerstenhaber's theorem on three commuting matrices | `solution`: `type_of% @Gerstenhaber.finrank_adjoin_triple_le`<br>`disproof`: `¬ (type_of% @Gerstenhaber.finrank_adjoin_triple_le)` | yes |
+| [gerstenhaber-three-matrices](https://arxiv.org/abs/2402.16334) | The Gerstenhaber problem for three commuting matrices | `solution`: `type_of% @Gerstenhaber.finrank_adjoin_triple_le`<br>`disproof`: `¬ (type_of% @Gerstenhaber.finrank_adjoin_triple_le)` | yes |
 | [goldbach-conjecture](https://en.wikipedia.org/wiki/Goldbach%27s_conjecture) | Goldbach's conjecture | `solution`: `type_of% @GoldbachConjecture.goldbach`<br>`disproof`: `¬ (type_of% @GoldbachConjecture.goldbach)` | yes |
 | [graceful-tree-conjecture](https://en.wikipedia.org/wiki/Graceful_labeling) | The graceful tree conjecture | `solution`: `type_of% @GracefulLabeling.graceful_tree_conjecture`<br>`disproof`: `¬ (type_of% @GracefulLabeling.graceful_tree_conjecture)` | yes |
 | [graph-isomorphism-in-p](https://en.wikipedia.org/wiki/Graph_isomorphism_problem) | Graph isomorphism is in P | `solution`: `type_of% @GraphIsomorphism.isPolyTime_graphIsomorphic`<br>`disproof`: `¬ (type_of% @GraphIsomorphism.isPolyTime_graphIsomorphic)` | yes |
@@ -62,7 +61,7 @@ must accept a term of that exact type.
 | [legendre-conjecture](https://en.wikipedia.org/wiki/Legendre%27s_conjecture) | Legendre's conjecture | `solution`: `type_of% @LegendreConjecture.legendre_conjecture`<br>`disproof`: `¬ (type_of% @LegendreConjecture.legendre_conjecture)` | yes |
 | [lehmer-mahler-measure](https://en.wikipedia.org/wiki/Lehmer%27s_conjecture) | Lehmer's Mahler measure problem | `solution`: `type_of% @LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem`<br>`disproof`: `¬ (type_of% @LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem)` | yes |
 | [lovasz-conjecture](https://en.wikipedia.org/wiki/Lov%C3%A1sz_conjecture) | Lovasz's conjecture | `solution`: `type_of% @LovaszConjecture.lovasz_conjecture`<br>`disproof`: `¬ (type_of% @LovaszConjecture.lovasz_conjecture)` | yes |
-| [montgomery-pair-correlation](https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture) | Montgomery's pair correlation conjecture | `solution`: `type_of% @MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture`<br>`disproof`: `¬ (type_of% @MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture)` | yes |
+| [montgomery-pair-correlation](https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture) | Montgomery's pair correlation conjecture | `solution`: `type_of% @MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture` | no |
 | [odd-perfect-number](https://en.wikipedia.org/wiki/Perfect_number) | No odd perfect number | `solution`: `type_of% @PerfectNumbers.odd_perfect_number_conjecture`<br>`disproof`: `¬ (type_of% @PerfectNumbers.odd_perfect_number_conjecture)` | yes |
 | [oppermann-conjecture](https://en.wikipedia.org/wiki/Oppermann%27s_conjecture) | Oppermann's conjecture, part i | `solution`: `type_of% @Oppermann.oppermann_conjecture.parts.i`<br>`disproof`: `¬ (type_of% @Oppermann.oppermann_conjecture.parts.i)` | yes |
 | [p-ne-np](https://en.wikipedia.org/wiki/P_versus_NP_problem) | P is not NP | `solution`: `type_of% @ComplexityTheory.P_ne_NP`<br>`disproof`: `¬ (type_of% @ComplexityTheory.P_ne_NP)` | yes |
@@ -70,15 +69,13 @@ must accept a term of that exact type.
 | [reconstruction-conjecture](https://en.wikipedia.org/wiki/Reconstruction_conjecture) | The reconstruction conjecture | `solution`: `type_of% @ReconstructionConjecture.reconstruction_conjecture`<br>`disproof`: `¬ (type_of% @ReconstructionConjecture.reconstruction_conjecture)` | yes |
 | [rectangles-cover-unit-square](https://mathoverflow.net/q/34145) | Rectangles covering the unit square | `solution`: `type_of% @Mathoverflow34145.rectangles_cover_unit_square`<br>`disproof`: `¬ (type_of% @Mathoverflow34145.rectangles_cover_unit_square)` | yes |
 | [schanuel-conjecture](https://en.wikipedia.org/wiki/Schanuel%27s_conjecture) | Schanuel's conjecture | `solution`: `type_of% @Schanuel.schanuel_conjecture`<br>`disproof`: `¬ (type_of% @Schanuel.schanuel_conjecture)` | yes |
-| [sic-povm-dimension-56](https://oqp.iqoqi.oeaw.ac.at/sic-povms-and-zauners-conjecture) | A SIC-POVM in dimension 56 | `solution`: `type_of% @OpenQuantumProblem23.hasSICPOVM_56`<br>`disproof`: `¬ (type_of% @OpenQuantumProblem23.hasSICPOVM_56)` | yes |
-| [small-cohen-macaulay-modules](https://en.wikipedia.org/wiki/Homological_conjectures_in_commutative_algebra) | Small Cohen-Macaulay modules (existence) | `solution`: `type_of% @SmallCohenMacaulayModules.exists_isSmallCohenMacaulay`<br>`disproof`: `¬ (type_of% @SmallCohenMacaulayModules.exists_isSmallCohenMacaulay)` | yes |
 | [total-coloring-conjecture](https://en.wikipedia.org/wiki/Total_coloring) | The total coloring conjecture | `solution`: `type_of% @TotalColoringConjecture.total_coloring_conjecture`<br>`disproof`: `¬ (type_of% @TotalColoringConjecture.total_coloring_conjecture)` | yes |
 | [tuza-conjecture](https://en.wikipedia.org/wiki/Tuza%27s_conjecture) | Tuza's conjecture | `solution`: `type_of% @TuzaConjecture.tuza_conjecture`<br>`disproof`: `¬ (type_of% @TuzaConjecture.tuza_conjecture)` | yes |
 | [twin-primes](https://en.wikipedia.org/wiki/Twin_prime) | Twin prime conjecture | `solution`: `type_of% @TwinPrimes.twin_primes`<br>`disproof`: `¬ (type_of% @TwinPrimes.twin_primes)` | yes |
 | [union-closed-sets](https://en.wikipedia.org/wiki/Union-closed_sets_conjecture) | The union-closed sets conjecture (Frankl) | `solution`: `type_of% @UnionClosed.union_closed`<br>`disproof`: `¬ (type_of% @UnionClosed.union_closed)` | yes |
 | [vaught-conjecture](https://en.wikipedia.org/wiki/Vaught_conjecture) | Vaught's conjecture | `solution`: `type_of% @VaughtConjecture.vaught_conjecture`<br>`disproof`: `¬ (type_of% @VaughtConjecture.vaught_conjecture)` | yes |
 | [vizing-conjecture](https://en.wikipedia.org/wiki/Vizing%27s_conjecture) | Vizing's conjecture | `solution`: `type_of% @VizingConjecture.vizing_conjecture`<br>`disproof`: `¬ (type_of% @VizingConjecture.vizing_conjecture)` | yes |
-| [weighing-matrix-conjecture](https://en.wikipedia.org/wiki/Weighing_matrix) | The weighing matrix conjecture | `solution`: `type_of% @WeighingMatrix.weighing_matrix_conjecture`<br>`disproof`: `¬ (type_of% @WeighingMatrix.weighing_matrix_conjecture)` | yes |
+| [weighing-matrix-conjecture](https://en.wikipedia.org/wiki/Weighing_matrix) | The uniform weighing matrix conjecture | `solution`: `type_of% @WeighingMatrix.weighing_matrix_conjecture`<br>`disproof`: `¬ (type_of% @WeighingMatrix.weighing_matrix_conjecture)` | yes |
 | [wieferich-primes](https://en.wikipedia.org/wiki/Wieferich_prime) | Infinitely many Wieferich primes | `solution`: `type_of% @WieferichPrime.infinite_isWieferichPrime`<br>`disproof`: `¬ (type_of% @WieferichPrime.infinite_isWieferichPrime)` | yes |
 | [zagier-mzv-conjecture](https://people.mpim-bonn.mpg.de/zagier/files/scanned/ValuesofZetaFunsAndApplications/fulltext.pdf) | Zagier's dimension conjecture for multiple zeta values | `solution`: `type_of% @ZagierMZV.zagier_conjecture`<br>`disproof`: `¬ (type_of% @ZagierMZV.zagier_conjecture)` | yes |
 <!-- problems:end -->

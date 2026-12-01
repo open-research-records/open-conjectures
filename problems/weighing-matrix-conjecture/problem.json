@@ -1,7 +1,7 @@
 {
   "id": "weighing-matrix-conjecture",
   "number": "weighing-matrix-conjecture",
-  "title": "The weighing matrix conjecture",
+  "title": "The uniform weighing matrix conjecture",
   "url": "https://en.wikipedia.org/wiki/Weighing_matrix",
   "status": {
     "value": "open",
@@ -31,5 +31,5 @@
     }
   ],
   "accepts_negation": true,
-  "note": ""
+  "note": "The statement quantifies 0 <= w <= 4m, so it also asserts the Hadamard conjecture (w = 4m); the cited Geramita-Seberry conjecture is for w < 4m."
 }

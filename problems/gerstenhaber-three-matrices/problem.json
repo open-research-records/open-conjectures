@@ -1,8 +1,8 @@
 {
   "id": "gerstenhaber-three-matrices",
   "number": "gerstenhaber-three-matrices",
-  "title": "Gerstenhaber's theorem on three commuting matrices",
-  "url": "https://doi.org/10.2307/1970336",
+  "title": "The Gerstenhaber problem for three commuting matrices",
+  "url": "https://arxiv.org/abs/2402.16334",
   "status": {
     "value": "open",
     "source": "google-deepmind/formal-conjectures",

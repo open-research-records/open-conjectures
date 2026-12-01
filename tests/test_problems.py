@@ -25,7 +25,7 @@ def test_every_problem_has_the_required_fields():
 def test_ids_are_unique_and_url_and_title_are_set():
     ids = [p["id"] for p in all_problems()]
     assert len(ids) == len(set(ids))
-    assert len(ids) == 39
+    assert len(ids) == 36
 
 
 @pytest.mark.parametrize("p", all_problems(), ids=lambda p: p["id"])

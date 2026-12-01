@@ -21,15 +21,8 @@
       "upstream": "MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture",
       "negated": false,
       "type": "type_of% @MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture"
-    },
-    {
-      "theorem": "disproof",
-      "kind": "disproof",
-      "upstream": "MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture",
-      "negated": true,
-      "type": "\u00ac (type_of% @MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture)"
     }
   ],
-  "accepts_negation": true,
+  "accepts_negation": false,
   "note": ""
 }
