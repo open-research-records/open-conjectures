@@ -95,7 +95,7 @@ jobs:
         run: |
           export PATH="$HOME/.open-tools/lean/bin:$PATH"
           lake exe cache get
-          lake build FormalConjectures Statements AnswerAudit TestProblems
+          lake build FormalConjectures AnswerAudit TestProblems
           du -sh .lake
           df -h /
       - name: Save the built .lake directory

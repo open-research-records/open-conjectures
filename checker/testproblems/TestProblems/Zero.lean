@@ -1,5 +1,5 @@
 /-
-Test-only statement for the checker's own end-to-end tests (problems/test-0). Not an Erdős problem.
+Test-only statement for the checker's own end-to-end tests (problems/test-0). Not a listed problem.
 -/
 import Mathlib
 
