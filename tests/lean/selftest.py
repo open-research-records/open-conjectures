@@ -107,7 +107,13 @@ def main() -> int:
                 lp = a.logs / f"{name}.{stage}.log"
                 if lp.exists():
                     print(f"     --- {stage} log tail ---\n" + "\n".join(lp.read_text(errors='replace').splitlines()[-25:]))
-    attacks = json.loads((HERE / "attacks" / "attacks.json").read_text())["cases"]
+    # Our problems ask for proofs, not explicit answers, so this repository has no forged-answer
+    # attacks to replay; the answer samples above still exercise the audit's code path.
+    attacks_file = HERE / "attacks" / "attacks.json"
+    if not attacks_file.exists():
+        print(f"{failures} failure(s)")
+        return 1 if failures else 0
+    attacks = json.loads(attacks_file.read_text())["cases"]
     for name, problem in attacks.items():
         if a.cases and name not in a.cases:
             continue
