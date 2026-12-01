@@ -116,3 +116,5 @@ jobs:
       - uses: ./.github/actions/lean-env
       - name: Run the full check on the sample proofs in tests/lean
         run: TOOLS_DIR="$HOME/.open-tools/bin" python3 tests/lean/selftest.py
+      - name: Elaborate every problem's target statement
+        run: python3 -m checker.targets
