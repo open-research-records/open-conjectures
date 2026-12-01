@@ -1,0 +1,35 @@
+{
+  "id": "inscribed-square-problem",
+  "number": "inscribed-square-problem",
+  "title": "The inscribed square problem",
+  "url": "https://en.wikipedia.org/wiki/Inscribed_square_problem",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/InscribedSquare.lean",
+    "module": "FormalConjectures.Wikipedia.InscribedSquare"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "InscribedSquare.inscribed_square_problem",
+      "negated": false,
+      "type": "type_of% @InscribedSquare.inscribed_square_problem"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "InscribedSquare.inscribed_square_problem",
+      "negated": true,
+      "type": "\u00ac (type_of% @InscribedSquare.inscribed_square_problem)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

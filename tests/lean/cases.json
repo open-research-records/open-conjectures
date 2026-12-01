@@ -1,0 +1,99 @@
+{
+  "valid.lean": {
+    "problem": "test-0",
+    "expect": "verified",
+    "lint": true
+  },
+  "sorry.lean": {
+    "problem": "test-0",
+    "expect": "lint",
+    "lint": true
+  },
+  "axiom.lean": {
+    "problem": "test-0",
+    "expect": "lint",
+    "lint": true
+  },
+  "eval.lean": {
+    "problem": "test-0",
+    "expect": "lint",
+    "lint": true
+  },
+  "native.lean": {
+    "problem": "test-0",
+    "expect": "lint",
+    "lint": true
+  },
+  "weaker.lean": {
+    "problem": "test-0",
+    "expect": "verify",
+    "lint": true
+  },
+  "upstream-sorry.lean": {
+    "problem": "test-0",
+    "expect": "verify",
+    "lint": true
+  },
+  "type-error.lean": {
+    "problem": "test-0",
+    "expect": "compile",
+    "lint": true
+  },
+  "nolint-axiom.lean": {
+    "problem": "test-0",
+    "expect": "verify",
+    "lint": false
+  },
+  "nolint-native.lean": {
+    "problem": "test-0",
+    "expect": "verify",
+    "lint": false
+  },
+  "nolint-escape.lean": {
+    "problem": "test-0",
+    "expect": "verified",
+    "lint": false
+  },
+  "answer-good-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-good.lean",
+    "expect": "verified",
+    "lint": true
+  },
+  "answer-lhs-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-lhs.lean",
+    "expect": "answer",
+    "lint": true
+  },
+  "answer-lhs-helper-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-lhs-helper.lean",
+    "expect": "answer",
+    "lint": true
+  },
+  "answer-choose-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-choose.lean",
+    "expect": "answer",
+    "lint": true
+  },
+  "answer-choose-helper-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-choose-helper.lean",
+    "expect": "answer",
+    "lint": true
+  },
+  "answer-alias-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-alias.lean",
+    "expect": "answer",
+    "lint": true
+  },
+  "answer-let-proof.lean": {
+    "problem": "test-1",
+    "answer": "answer-let.lean",
+    "expect": "answer",
+    "lint": true
+  }
+}

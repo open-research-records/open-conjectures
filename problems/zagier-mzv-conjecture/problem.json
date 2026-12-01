@@ -1,0 +1,35 @@
+{
+  "id": "zagier-mzv-conjecture",
+  "number": "zagier-mzv-conjecture",
+  "title": "Zagier's dimension conjecture for multiple zeta values",
+  "url": "https://people.mpim-bonn.mpg.de/zagier/files/scanned/ValuesofZetaFunsAndApplications/fulltext.pdf",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Paper/ZagierMZV.lean",
+    "module": "FormalConjectures.Paper.ZagierMZV"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "ZagierMZV.zagier_conjecture",
+      "negated": false,
+      "type": "type_of% @ZagierMZV.zagier_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "ZagierMZV.zagier_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @ZagierMZV.zagier_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

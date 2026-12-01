@@ -1,0 +1,35 @@
+{
+  "id": "graceful-tree-conjecture",
+  "number": "graceful-tree-conjecture",
+  "title": "The graceful tree conjecture",
+  "url": "https://en.wikipedia.org/wiki/Graceful_labeling",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/GracefulLabeling.lean",
+    "module": "FormalConjectures.Wikipedia.GracefulLabeling"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "GracefulLabeling.graceful_tree_conjecture",
+      "negated": false,
+      "type": "type_of% @GracefulLabeling.graceful_tree_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "GracefulLabeling.graceful_tree_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @GracefulLabeling.graceful_tree_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

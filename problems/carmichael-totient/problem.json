@@ -1,0 +1,35 @@
+{
+  "id": "carmichael-totient",
+  "number": "carmichael-totient",
+  "title": "Carmichael's totient conjecture",
+  "url": "https://en.wikipedia.org/wiki/Carmichael%27s_totient_function_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/CarmichaelTotient.lean",
+    "module": "FormalConjectures.Wikipedia.CarmichaelTotient"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "CarmichaelTotient.charmichaelTotient",
+      "negated": false,
+      "type": "type_of% @CarmichaelTotient.charmichaelTotient"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "CarmichaelTotient.charmichaelTotient",
+      "negated": true,
+      "type": "\u00ac (type_of% @CarmichaelTotient.charmichaelTotient)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

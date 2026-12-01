@@ -1,0 +1,35 @@
+{
+  "id": "total-coloring-conjecture",
+  "number": "total-coloring-conjecture",
+  "title": "The total coloring conjecture",
+  "url": "https://en.wikipedia.org/wiki/Total_coloring",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/TotalColoringConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.TotalColoringConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "TotalColoringConjecture.total_coloring_conjecture",
+      "negated": false,
+      "type": "type_of% @TotalColoringConjecture.total_coloring_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "TotalColoringConjecture.total_coloring_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @TotalColoringConjecture.total_coloring_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "gerstenhaber-three-matrices",
+  "number": "gerstenhaber-three-matrices",
+  "title": "Gerstenhaber's theorem on three commuting matrices",
+  "url": "https://doi.org/10.2307/1970336",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Other/GerstenhaberThreeMatrices.lean",
+    "module": "FormalConjectures.Other.GerstenhaberThreeMatrices"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Gerstenhaber.finrank_adjoin_triple_le",
+      "negated": false,
+      "type": "type_of% @Gerstenhaber.finrank_adjoin_triple_le"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Gerstenhaber.finrank_adjoin_triple_le",
+      "negated": true,
+      "type": "\u00ac (type_of% @Gerstenhaber.finrank_adjoin_triple_le)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

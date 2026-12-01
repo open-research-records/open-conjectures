@@ -1,0 +1,361 @@
+# Checks a submitted Lean proof. Security model: SECURITY.md.
+#
+# pull_request_target runs THIS file and the checker from the default branch, never from the PR.
+# The PR's one proof file is fetched as a blob through the API. Lean elaboration runs code, so the
+# file is linted as data first, then compiled in a sandbox with no network and no token, then
+# verified on a fresh runner by Lean FRO's comparator (again sandboxed), which does not trust the
+# compile job's result at all. For a problem that asks for an explicit answer, the PR may also add
+# an answer file; it gets the same treatment, and the verify job also runs the answer audit
+# (checker/answer.py, in the sandbox), which refuses any answer that is not an explicit formula.
+name: check
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  shape:
+    name: submission-shape
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      ok: ${{ steps.judge.outputs.ok }}
+      problem: ${{ steps.judge.outputs.problem }}
+      blob_sha: ${{ steps.judge.outputs.blob_sha }}
+      answer_blob_sha: ${{ steps.judge.outputs.answer_blob_sha }}
+      verdict: ${{ steps.judge.outputs.verdict }}
+    steps:
+      - name: Check out the default branch (not the PR)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: List the PR's changed files through the API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh api --paginate --slurp "repos/$REPO/pulls/$PR/files" > "$RUNNER_TEMP/files.json"
+      - name: Judge the shape
+        id: judge
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python3 -m checker.shape --files "$RUNNER_TEMP/files.json" --author "$AUTHOR" --problems problems
+      - name: Fetch the proof file as data (at most 1 MB)
+        if: steps.judge.outputs.blob_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BLOB: ${{ steps.judge.outputs.blob_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/submission"
+          curl -sSfL --max-filesize 1048576 --max-time 60 \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+            -o "$RUNNER_TEMP/submission/proof.lean" "https://api.github.com/repos/$REPO/git/blobs/$BLOB"
+          ls -l "$RUNNER_TEMP/submission/proof.lean"
+      - name: Fetch the answer file as data (at most 1 MB)
+        if: steps.judge.outputs.answer_blob_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BLOB: ${{ steps.judge.outputs.answer_blob_sha }}
+        run: |
+          curl -sSfL --max-filesize 1048576 --max-time 60 \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+            -o "$RUNNER_TEMP/submission/answer.lean" "https://api.github.com/repos/$REPO/git/blobs/$BLOB"
+          ls -l "$RUNNER_TEMP/submission/answer.lean"
+      - name: Upload the proof file
+        if: steps.judge.outputs.blob_sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission/
+          retention-days: 90
+      - name: Fail unless the PR adds exactly one proof file
+        if: steps.judge.outputs.ok != 'true'
+        run: |
+          echo "::error title=submission-shape::A submission PR adds exactly one new file proofs/<problem>/<github-login>-<yyyymmdd>.lean and changes nothing else. See the PR comment."
+          exit 1
+
+  lint:
+    name: lint
+    needs: shape
+    # Runs whenever the PR contains one proof file, even if the PR also changes other files (that
+    # still fails submission-shape): the result then shows that the default-branch checker ran.
+    if: always() && needs.shape.outputs.blob_sha != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # to check out the default branch; the token is not persisted and never reaches the sandbox
+    outputs:
+      ok: ${{ steps.lint.outputs.ok }}
+      theorem: ${{ steps.lint.outputs.theorem }}
+    env:
+      PROBLEM: ${{ needs.shape.outputs.problem }}
+    steps:
+      - name: Check out the default branch (not the PR)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+      - name: Lint the proof file as data
+        id: lint
+        run: |
+          set +e
+          python3 -m checker.lint --file "$RUNNER_TEMP/submission/proof.lean" --answer-file "$RUNNER_TEMP/submission/answer.lean" \
+            --problem "problems/$PROBLEM" --out "$RUNNER_TEMP/lint.json"
+          code=$?
+          echo "ok=$([ $code = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "theorem=$(jq -r '.direction // ""' "$RUNNER_TEMP/lint.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lint
+          path: ${{ runner.temp }}/lint.json
+          retention-days: 90
+      - name: Fail if the lint found anything
+        if: steps.lint.outputs.ok != 'true'
+        run: |
+          echo "::error title=lint::The proof file uses a construct that is not allowed. See the PR comment."
+          exit 1
+
+  compile:
+    name: compile (sandboxed, untrusted)
+    needs: [shape, lint]
+    if: always() && needs.lint.outputs.ok == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read # to check out the default branch; the token is not persisted and never reaches the sandbox
+    env:
+      PROBLEM: ${{ needs.shape.outputs.problem }}
+    steps:
+      - name: Check out the default branch (not the PR)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: ./.github/actions/lean-env
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+      # Everything after this step ran on a runner where submitted code has run (in the sandbox);
+      # only the log is uploaded, and nothing downstream trusts this job's result.
+      - name: Build the proof in the sandbox (no network, no token, read-only except .lake)
+        id: build
+        run: |
+          set +e
+          python3 -m checker.pipeline compile --problem "problems/$PROBLEM" --file "$RUNNER_TEMP/submission/proof.lean" \
+            --answer-file "$RUNNER_TEMP/submission/answer.lean" --log "$RUNNER_TEMP/compile.log" --timeout 1200
+          code=$?
+          tail -c 20000 "$RUNNER_TEMP/compile.log"
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: compile-log
+          path: ${{ runner.temp }}/compile.log
+          retention-days: 90
+      - name: Fail if Lean rejected the file
+        if: steps.build.outputs.exit != '0'
+        run: |
+          echo "::error title=compile::Lean did not accept the proof file. See the log or the PR comment."
+          exit 1
+
+  verify:
+    name: verify (comparator, fresh runner)
+    needs: [shape, lint, compile]
+    # Runs whenever there is a proof file, so the record (and the comment) covers every stage.
+    if: always() && needs.shape.outputs.blob_sha != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read # to check out the default branch; the token is not persisted and never reaches the sandbox
+    outputs:
+      record: ${{ steps.report.outputs.record }}
+      verified: ${{ steps.report.outputs.verified }}
+    env:
+      PROBLEM: ${{ needs.shape.outputs.problem }}
+      THEOREM: ${{ needs.lint.outputs.theorem }}
+    steps:
+      - name: Check out the default branch (not the PR)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: ./.github/actions/lean-env
+        if: needs.compile.result == 'success'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: submission
+          path: ${{ runner.temp }}/submission
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: lint
+          path: ${{ runner.temp }}/lint
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: compile-log
+          path: ${{ runner.temp }}/compile
+      - name: Check that the answer is an explicit formula (answer audit, in the sandbox)
+        id: answer
+        if: needs.compile.result == 'success'
+        run: |
+          set +e
+          uses=$(python3 -c 'import sys; from checker.problems import load, target; print(str(bool(target(load("problems/" + sys.argv[1]), sys.argv[2]).get("uses_answer"))).lower())' "$PROBLEM" "$THEOREM")
+          echo "uses=$uses" >> "$GITHUB_OUTPUT"
+          if [ "$uses" = true ]; then
+            python3 -m checker.answer --problem "problems/$PROBLEM" --file "$RUNNER_TEMP/submission/answer.lean" \
+              --log "$RUNNER_TEMP/answer.log" --out "$RUNNER_TEMP/answer.json" --timeout 1200
+            echo "--- answer audit log ---"; tail -c 20000 "$RUNNER_TEMP/answer.log"
+          fi
+      - name: Re-check from scratch with comparator in the sandbox
+        id: verify
+        if: needs.compile.result == 'success'
+        run: |
+          set +e
+          TOOLS_DIR="$HOME/.open-tools/bin" python3 -m checker.pipeline verify --problem "problems/$PROBLEM" --theorem "$THEOREM" \
+            --file "$RUNNER_TEMP/submission/proof.lean" --answer-file "$RUNNER_TEMP/submission/answer.lean" \
+            --log "$RUNNER_TEMP/verify.log" --timeout 1500
+          code=$?
+          echo "--- Challenge.lean (trusted, generated) ---"; cat Challenge.lean
+          echo "--- comparator log ---"; tail -c 20000 "$RUNNER_TEMP/verify.log"
+          echo "result=$([ $code = 0 ] && echo success || echo failure)" >> "$GITHUB_OUTPUT"
+      - name: Record the result
+        id: report
+        if: always()
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CHECKER_COMMIT: ${{ github.sha }}
+          COMPILE_RESULT: ${{ needs.compile.result }}
+          VERIFY_RESULT: ${{ steps.verify.outputs.result || 'skipped' }}
+        run: |
+          python3 -m checker.report --problem "problems/$PROBLEM" --lint "$RUNNER_TEMP/lint/lint.json" \
+            --compile-result "$COMPILE_RESULT" --compile-log "$RUNNER_TEMP/compile/compile.log" \
+            --verify-result "$VERIFY_RESULT" --verify-log "$RUNNER_TEMP/verify.log" --answer "$RUNNER_TEMP/answer.json" \
+            --out "$RUNNER_TEMP/result.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: result-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/result.json
+          retention-days: 90
+      - name: Fail unless comparator accepted the proof
+        if: steps.report.outputs.verified != 'true'
+        run: |
+          echo "::error title=verify::The proof was not verified against the target statement. See the summary or the PR comment."
+          exit 1
+
+  comment:
+    name: comment
+    needs: [shape, lint, compile, verify]
+    if: always() && needs.shape.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post or update the result comment
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        env:
+          VERDICT: ${{ needs.shape.outputs.verdict }}
+          RECORD: ${{ needs.verify.outputs.record }}
+          LINT_RESULT: ${{ needs.lint.result }}
+          COMPILE_RESULT: ${{ needs.compile.result }}
+          VERIFY_RESULT: ${{ needs.verify.result }}
+        with:
+          script: |
+            const marker = '<!-- lean-check -->';
+            const code = (s) => '`' + String(s).replace(/[`\r\n]/g, ' ').slice(0, 300) + '`';
+            const verdict = process.env.VERDICT ? JSON.parse(process.env.VERDICT) : null;
+            const record = process.env.RECORD ? JSON.parse(process.env.RECORD) : null;
+            const lines = [marker, '### Proof check', ''];
+            if (!verdict) {
+              lines.push('The shape check did not finish; see the workflow run.');
+            } else if (!verdict.ok) {
+              lines.push('**submission-shape failed:**', '');
+              for (const e of verdict.errors) lines.push('- ' + code(e));
+              lines.push('', 'A submission PR adds exactly one new file `proofs/<problem>/<github-login>-<yyyymmdd>.lean` and changes nothing else.');
+            }
+            if (record) {
+              const s = record.stages || {};
+              lines.push('', '| problem | theorem | lint | compile (sandbox) | answer audit | verify (comparator) |', '|---|---|---|---|---|---|');
+              lines.push(`| ${code(record.problem)} | ${record.theorem ? code(record.theorem) : '-'} | ${s.lint} | ${s.compile} | ${s.answer || 'not needed'} | ${s.verify} |`);
+              if (record.target_type) lines.push('', 'Target: ' + code(record.target_type) + (record.kind === 'disproof' ? ' (a disproof)' : ''));
+              if (record.verified) {
+                lines.push('', '**Verified.** comparator rebuilt the proof from scratch, found a theorem ' + code(record.theorem) +
+                  ' whose statement is exactly the target, using no axioms beyond propext, Classical.choice and Quot.sound, and the Lean kernel accepted it.' +
+                  (s.answer === 'success' ? ' The answer passed the audit: it is built only from allowlisted operations.' : ''),
+                  '', 'A maintainer will review the PR. Nothing here pays a prize.');
+                if (record.target_note) lines.push('', 'Note: ' + record.target_note);
+              }
+              if (record.answer_findings && record.answer_findings.length) {
+                lines.push('', '**The answer is not an explicit formula** (see the README, "Problems that ask for a formula"):', '');
+                for (const f of record.answer_findings.slice(0, 30)) lines.push('- ' + code(f));
+              }
+              if (record.answer_constants && record.answer_constants.length && s.answer === 'success') {
+                lines.push('', 'The answer uses: ' + record.answer_constants.slice(0, 60).map(code).join(', ') + '.');
+              }
+              if (record.lint_findings && record.lint_findings.length) {
+                lines.push('', '**The lint refused the file:**', '');
+                for (const f of record.lint_findings.slice(0, 30)) lines.push('- ' + code(f));
+              }
+              if (record.log_tail) {
+                const fence = '~~~~';
+                lines.push('', '<details><summary>Log (tail)</summary>', '', fence, record.log_tail.replace(/~~~~/g, '~ ~ ~ ~'), fence, '', '</details>');
+              }
+              const credit = ['solver ' + code(record.solver)];
+              if (record.agent) credit.push('agent ' + code(record.agent));
+              if (record.model) credit.push('model ' + code(record.model));
+              lines.push('', 'Credit: ' + credit.join(', ') + '.');
+              lines.push('', `Checked by the checker at ${code(record.checker_commit)} on head ${code(record.head_sha)}.`);
+            } else if (verdict && verdict.submission !== undefined && process.env.LINT_RESULT) {
+              lines.push('', `Stages: lint ${process.env.LINT_RESULT}, compile ${process.env.COMPILE_RESULT}, verify ${process.env.VERIFY_RESULT}. See the workflow run.`);
+            }
+            lines.push('', `[Workflow run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`);
+            const body = lines.join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find((c) => c.user && c.user.type === 'Bot' && c.body && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+  record-check:
+    name: record-check
+    # One name every problem repository exposes: success only when every required stage succeeded.
+    # Research Crafter credits a submission from this check (and submission-shape) on this workflow file.
+    needs: [shape, lint, compile, verify]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Every required stage passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          results = {k: v["result"] for k, v in json.loads(os.environ["RESULTS"]).items()}
+          print(results)
+          sys.exit(0 if results and all(r == "success" for r in results.values()) else 1)
+          PY

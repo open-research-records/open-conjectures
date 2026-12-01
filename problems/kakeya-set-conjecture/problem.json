@@ -1,0 +1,35 @@
+{
+  "id": "kakeya-set-conjecture",
+  "number": "kakeya-set-conjecture",
+  "title": "The Kakeya set conjecture",
+  "url": "https://en.wikipedia.org/wiki/Kakeya_set",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/Kakeya.lean",
+    "module": "FormalConjectures.Wikipedia.Kakeya"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Kakeya.kakeya_set_conjecture",
+      "negated": false,
+      "type": "type_of% @Kakeya.kakeya_set_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Kakeya.kakeya_set_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @Kakeya.kakeya_set_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

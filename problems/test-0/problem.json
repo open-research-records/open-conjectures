@@ -1,0 +1,27 @@
+{
+  "number": "test-0",
+  "test_only": true,
+  "note": "Test-only problem for the checker's own end-to-end tests. Not an Erdős problem, carries no prize and is left out of the README.",
+  "statement": {
+    "source": "this repository",
+    "file": "checker/testproblems/TestProblems/Zero.lean",
+    "module": "TestProblems.Zero"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "TestZero.add_zero_right",
+      "negated": false,
+      "type": "type_of% @TestZero.add_zero_right"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "TestZero.add_zero_right",
+      "negated": true,
+      "type": "¬ (type_of% @TestZero.add_zero_right)"
+    }
+  ],
+  "accepts_negation": true
+}

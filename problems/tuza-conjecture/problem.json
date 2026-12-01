@@ -1,0 +1,35 @@
+{
+  "id": "tuza-conjecture",
+  "number": "tuza-conjecture",
+  "title": "Tuza's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Tuza%27s_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/TuzaConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.TuzaConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "TuzaConjecture.tuza_conjecture",
+      "negated": false,
+      "type": "type_of% @TuzaConjecture.tuza_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "TuzaConjecture.tuza_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @TuzaConjecture.tuza_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,55 @@
+# Lean project for open problems stated in formal-conjectures.
+# The statements (upstream/) are vendored from google-deepmind/formal-conjectures; see NOTICE.
+# Mathlib is pinned in lake-manifest.json to the revision formal-conjectures pins at the same commit.
+
+name = "open_conjectures"
+defaultTargets = ["FormalConjectures"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+srcDir = "upstream"
+
+[[lean_lib]]
+name = "FormalConjecturesUtil"
+srcDir = "upstream"
+globs = ["FormalConjecturesUtil.*"]
+
+[[lean_lib]]
+name = "FormalConjectures"
+srcDir = "upstream"
+globs = ["FormalConjectures.+"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+# Test-only statements for the checker's end-to-end tests (problems/test-0).
+[[lean_lib]]
+name = "TestProblems"
+srcDir = "checker/testproblems"
+roots = ["TestProblems.Zero", "TestProblems.One"]
+
+# The answer audit (trusted): decides whether a submitted answer is an explicit formula.
+[[lean_lib]]
+name = "AnswerAudit"
+srcDir = "checker/answercheck"
+
+# The modules the checker writes for each run (all git-ignored): Challenge.lean holds the target
+# statement, generated from problems/<n>/problem.json; Solution.lean is the submitted proof file;
+# Answer.lean is the submitted answer file, for targets that ask for an explicit answer.
+[[lean_lib]]
+name = "Answer"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

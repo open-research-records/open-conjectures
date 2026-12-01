@@ -1,0 +1,26 @@
+{
+  "number": "test-1",
+  "test_only": true,
+  "note": "Test-only problem for the answer audit's end-to-end tests. Not an Erdős problem, carries no prize and is left out of the README.",
+  "statement": {
+    "source": "this repository",
+    "file": "checker/testproblems/TestProblems/One.lean",
+    "module": "TestProblems.One"
+  },
+  "answer": {
+    "target": "TestOne.Target",
+    "type": "ℕ → ℝ",
+    "describes": "a closed form for the sum of the first n odd numbers"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "TestOne.Target",
+      "negated": false,
+      "uses_answer": true,
+      "type": "TestOne.Target answer"
+    }
+  ],
+  "accepts_negation": false
+}

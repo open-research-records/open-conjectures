@@ -1,0 +1,35 @@
+{
+  "id": "jacobian-conjecture",
+  "number": "jacobian-conjecture",
+  "title": "The Jacobian conjecture in dimension 2",
+  "url": "https://en.wikipedia.org/wiki/Jacobian_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/JacobianConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.JacobianConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "JacobianConjecture.jacobian_conjecture_two_variables",
+      "negated": false,
+      "type": "type_of% @JacobianConjecture.jacobian_conjecture_two_variables"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "JacobianConjecture.jacobian_conjecture_two_variables",
+      "negated": true,
+      "type": "\u00ac (type_of% @JacobianConjecture.jacobian_conjecture_two_variables)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

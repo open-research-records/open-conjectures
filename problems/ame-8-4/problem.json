@@ -1,0 +1,35 @@
+{
+  "id": "ame-8-4",
+  "number": "ame-8-4",
+  "title": "An AME(8,4) state",
+  "url": "https://oqp.iqoqi.oeaw.ac.at",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/OpenQuantumProblems/35.lean",
+    "module": "FormalConjectures.OpenQuantumProblems.35"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "OpenQuantumProblem35.ame_8_4_open",
+      "negated": false,
+      "type": "type_of% @OpenQuantumProblem35.ame_8_4_open"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "OpenQuantumProblem35.ame_8_4_open",
+      "negated": true,
+      "type": "\u00ac (type_of% @OpenQuantumProblem35.ame_8_4_open)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

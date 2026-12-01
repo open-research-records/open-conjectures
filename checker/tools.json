@@ -1,0 +1,23 @@
+{
+  "lean": {
+    "version": "v4.33.1",
+    "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "dir": "lean-4.33.1-linux"
+  },
+  "comparator": {
+    "repo": "https://github.com/leanprover/comparator",
+    "commit": "3927ad383f208ae977c340a91c48ac9b497d2097",
+    "tag": "v4.33.0"
+  },
+  "lean4export": {
+    "repo": "https://github.com/leanprover/lean4export",
+    "commit": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "note": "the revision comparator's lake-manifest.json pins"
+  },
+  "landrun": {
+    "repo": "https://github.com/Zouuup/landrun",
+    "commit": "573aa723afb16bb1da2dbe24fc00df46cd0ad13b",
+    "go": "1.26.x"
+  }
+}

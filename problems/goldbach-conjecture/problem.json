@@ -1,0 +1,35 @@
+{
+  "id": "goldbach-conjecture",
+  "number": "goldbach-conjecture",
+  "title": "Goldbach's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Goldbach%27s_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/GoldbachConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.GoldbachConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "GoldbachConjecture.goldbach",
+      "negated": false,
+      "type": "type_of% @GoldbachConjecture.goldbach"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "GoldbachConjecture.goldbach",
+      "negated": true,
+      "type": "\u00ac (type_of% @GoldbachConjecture.goldbach)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

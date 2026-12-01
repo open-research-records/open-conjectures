@@ -1,0 +1,35 @@
+{
+  "id": "wieferich-primes",
+  "number": "wieferich-primes",
+  "title": "Infinitely many Wieferich primes",
+  "url": "https://en.wikipedia.org/wiki/Wieferich_prime",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/WieferichPrime.lean",
+    "module": "FormalConjectures.Wikipedia.WieferichPrime"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "WieferichPrime.infinite_isWieferichPrime",
+      "negated": false,
+      "type": "type_of% @WieferichPrime.infinite_isWieferichPrime"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "WieferichPrime.infinite_isWieferichPrime",
+      "negated": true,
+      "type": "\u00ac (type_of% @WieferichPrime.infinite_isWieferichPrime)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

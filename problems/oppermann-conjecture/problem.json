@@ -1,0 +1,35 @@
+{
+  "id": "oppermann-conjecture",
+  "number": "oppermann-conjecture",
+  "title": "Oppermann's conjecture, part i",
+  "url": "https://en.wikipedia.org/wiki/Oppermann%27s_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/Oppermann.lean",
+    "module": "FormalConjectures.Wikipedia.Oppermann"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Oppermann.oppermann_conjecture.parts.i",
+      "negated": false,
+      "type": "type_of% @Oppermann.oppermann_conjecture.parts.i"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Oppermann.oppermann_conjecture.parts.i",
+      "negated": true,
+      "type": "\u00ac (type_of% @Oppermann.oppermann_conjecture.parts.i)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

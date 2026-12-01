@@ -1,0 +1,35 @@
+{
+  "id": "p-ne-np",
+  "number": "p-ne-np",
+  "title": "P is not NP",
+  "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Millennium/PvsNP.lean",
+    "module": "FormalConjectures.Millennium.PvsNP"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "ComplexityTheory.P_ne_NP",
+      "negated": false,
+      "type": "type_of% @ComplexityTheory.P_ne_NP"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "ComplexityTheory.P_ne_NP",
+      "negated": true,
+      "type": "\u00ac (type_of% @ComplexityTheory.P_ne_NP)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "curling-number-conjecture",
+  "number": "curling-number-conjecture",
+  "title": "The curling number conjecture",
+  "url": "https://arxiv.org/abs/0912.2382",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Arxiv/0912.2382/CurlingNumberConjecture.lean",
+    "module": "FormalConjectures.Arxiv.0912.2382.CurlingNumberConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Arxiv.\u00ab0912.2382\u00bb.curling_number_conjecture",
+      "negated": false,
+      "type": "type_of% @Arxiv.\u00ab0912.2382\u00bb.curling_number_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Arxiv.\u00ab0912.2382\u00bb.curling_number_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @Arxiv.\u00ab0912.2382\u00bb.curling_number_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

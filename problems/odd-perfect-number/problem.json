@@ -1,0 +1,35 @@
+{
+  "id": "odd-perfect-number",
+  "number": "odd-perfect-number",
+  "title": "No odd perfect number",
+  "url": "https://en.wikipedia.org/wiki/Perfect_number",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/PerfectNumbers.lean",
+    "module": "FormalConjectures.Wikipedia.PerfectNumbers"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "PerfectNumbers.odd_perfect_number_conjecture",
+      "negated": false,
+      "type": "type_of% @PerfectNumbers.odd_perfect_number_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "PerfectNumbers.odd_perfect_number_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @PerfectNumbers.odd_perfect_number_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

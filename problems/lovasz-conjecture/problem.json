@@ -1,0 +1,35 @@
+{
+  "id": "lovasz-conjecture",
+  "number": "lovasz-conjecture",
+  "title": "Lovasz's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Lov%C3%A1sz_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/LovaszConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.LovaszConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "LovaszConjecture.lovasz_conjecture",
+      "negated": false,
+      "type": "type_of% @LovaszConjecture.lovasz_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "LovaszConjecture.lovasz_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @LovaszConjecture.lovasz_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

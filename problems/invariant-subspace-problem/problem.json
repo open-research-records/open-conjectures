@@ -1,0 +1,35 @@
+{
+  "id": "invariant-subspace-problem",
+  "number": "invariant-subspace-problem",
+  "title": "The invariant subspace problem",
+  "url": "https://en.wikipedia.org/wiki/Invariant_subspace_problem",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
+    "module": "FormalConjectures.Wikipedia.InvariantSubspaceProblem"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "InvariantSubspaceProblem.Invariant_subspace_problem",
+      "negated": false,
+      "type": "type_of% @InvariantSubspaceProblem.Invariant_subspace_problem"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "InvariantSubspaceProblem.Invariant_subspace_problem",
+      "negated": true,
+      "type": "\u00ac (type_of% @InvariantSubspaceProblem.Invariant_subspace_problem)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "abc-conjecture",
+  "number": "abc-conjecture",
+  "title": "The abc conjecture",
+  "url": "https://en.wikipedia.org/wiki/Abc_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/ABC.lean",
+    "module": "FormalConjectures.Wikipedia.ABC"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "ABC.abc",
+      "negated": false,
+      "type": "type_of% @ABC.abc"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "ABC.abc",
+      "negated": true,
+      "type": "\u00ac (type_of% @ABC.abc)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "twin-primes",
+  "number": "twin-primes",
+  "title": "Twin prime conjecture",
+  "url": "https://en.wikipedia.org/wiki/Twin_prime",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/TwinPrimes.lean",
+    "module": "FormalConjectures.Wikipedia.TwinPrimes"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "TwinPrimes.twin_primes",
+      "negated": false,
+      "type": "type_of% @TwinPrimes.twin_primes"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "TwinPrimes.twin_primes",
+      "negated": true,
+      "type": "\u00ac (type_of% @TwinPrimes.twin_primes)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

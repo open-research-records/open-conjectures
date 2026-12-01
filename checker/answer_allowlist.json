@@ -1,0 +1,155 @@
+{
+  "doc": "What an explicit answer may be built from; checked by checker/answercheck/AnswerAudit.lean (a grammar: the answer file's own definitions are unfolded, then every operation must be fully applied, at base types, with the standard instances). 'free': usable anywhere. 'typed': usable anywhere at the listed types (first type argument), otherwise only on constants. 'closed_only': only in a subterm that does not mention the answer's variables (it can build a constant such as a finite sum, but cannot iterate, round or take remainders on the variables). 'comparisons' only at 'scalar_types'. A `fun` is allowed only as the answer's parameters and as the body of a 'binder_ops' operation. No quantifiers, no let, no projections. Everything else is refused; 'forbidden' gives the reason for common cases. A problem can extend the lists in its problem.json 'answer' block.",
+  "free": [
+    "Nat.cast",
+    "Int.cast",
+    "Rat.cast",
+    "NatCast.natCast",
+    "IntCast.intCast",
+    "RatCast.ratCast",
+    "OfNat.ofNat",
+    "OfScientific.ofScientific",
+    "Nat.succ",
+    "Neg.neg",
+    "Inv.inv",
+    "abs",
+    "Max.max",
+    "Min.min",
+    "Real.log",
+    "Real.exp",
+    "Real.sqrt",
+    "Real.pi",
+    "Real.logb",
+    "Real.rpow",
+    "ite",
+    "Eq",
+    "Ne",
+    "LT.lt",
+    "LE.le",
+    "GT.gt",
+    "GE.ge",
+    "And",
+    "Or",
+    "Not",
+    "Iff",
+    "True",
+    "False",
+    "Bool.true",
+    "Bool.false"
+  ],
+  "typed": {
+    "HAdd.hAdd": [
+      "Real",
+      "Rat",
+      "Int",
+      "Nat"
+    ],
+    "HMul.hMul": [
+      "Real",
+      "Rat",
+      "Int",
+      "Nat"
+    ],
+    "HPow.hPow": [
+      "Real",
+      "Rat",
+      "Int",
+      "Nat"
+    ],
+    "HSub.hSub": [
+      "Real",
+      "Rat",
+      "Int"
+    ],
+    "HDiv.hDiv": [
+      "Real",
+      "Rat"
+    ]
+  },
+  "closed_only": [
+    "HMod.hMod",
+    "Nat.factorial",
+    "Nat.choose",
+    "Nat.floor",
+    "Nat.ceil",
+    "Int.floor",
+    "Int.ceil",
+    "Int.toNat",
+    "Finset.sum",
+    "Finset.prod",
+    "Finset.range",
+    "Finset.Icc",
+    "Finset.Ico",
+    "Real.sin",
+    "Real.cos",
+    "Real.tan",
+    "Real.arctan",
+    "Real.Gamma"
+  ],
+  "forbidden": {
+    "sorryAx": "sorry is not an answer",
+    "Classical.choose": "a noncomputable choice is not an explicit answer",
+    "Classical.epsilon": "a noncomputable choice is not an explicit answer",
+    "Exists.choose": "a noncomputable choice is not an explicit answer",
+    "Nat.find": "a search is not an explicit answer",
+    "Nat.findGreatest": "a search is not an explicit answer",
+    "SupSet.sSup": "sSup/iSup is not an explicit answer",
+    "InfSet.sInf": "sInf/iInf is not an explicit answer",
+    "iSup": "sSup/iSup is not an explicit answer",
+    "iInf": "sInf/iInf is not an explicit answer",
+    "limUnder": "a limit is not an explicit answer",
+    "lim": "a limit is not an explicit answer",
+    "Filter.limsup": "a limit is not an explicit answer",
+    "Filter.liminf": "a limit is not an explicit answer",
+    "tsum": "an infinite sum is not an explicit answer",
+    "Exists": "quantifiers are not allowed in an answer",
+    "dite": "case distinctions are not allowed in an answer",
+    "Decidable.decide": "case distinctions are not allowed in an answer",
+    "WellFounded.fix": "recursion is not allowed in an answer",
+    "Nat.rec": "recursion is not allowed in an answer",
+    "Set.ncard": "cardinalities of sets are not an explicit answer",
+    "Set.encard": "cardinalities of sets are not an explicit answer",
+    "Nat.card": "cardinalities of types are not an explicit answer",
+    "Finset.card": "cardinalities are not an explicit answer",
+    "Finset.filter": "a search is not an explicit answer",
+    "Finset.sup": "a search is not an explicit answer",
+    "Finset.inf": "a search is not an explicit answer",
+    "Finset.max": "a search is not an explicit answer",
+    "Finset.min": "a search is not an explicit answer"
+  },
+  "forbidden_prefixes": {
+    "Classical": "a noncomputable choice is not an explicit answer",
+    "Lean": "metaprogramming is not an answer",
+    "Filter": "limits are not an explicit answer",
+    "Erdos": "the problem's own definitions are what the answer must describe, not use",
+    "TestOne": "the problem's own definitions are what the answer must describe, not use",
+    "Hypergraph": "the problem's own definitions are what the answer must describe, not use",
+    "SimpleGraph": "the problem's own definitions are what the answer must describe, not use",
+    "Set.IsAPOfLengthFree": "the problem's own definitions are what the answer must describe, not use",
+    "Green46": "the problem's own definitions are what the answer must describe, not use"
+  },
+  "base_types": [
+    "Nat",
+    "Int",
+    "Rat",
+    "Real"
+  ],
+  "scalar_types": [
+    "Nat",
+    "Int",
+    "Rat",
+    "Real"
+  ],
+  "comparisons": [
+    "Eq",
+    "Ne",
+    "LT.lt",
+    "LE.le",
+    "GT.gt",
+    "GE.ge"
+  ],
+  "binder_ops": [
+    "Finset.sum",
+    "Finset.prod"
+  ]
+}

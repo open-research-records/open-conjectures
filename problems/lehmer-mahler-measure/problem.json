@@ -1,0 +1,35 @@
+{
+  "id": "lehmer-mahler-measure",
+  "number": "lehmer-mahler-measure",
+  "title": "Lehmer's Mahler measure problem",
+  "url": "https://en.wikipedia.org/wiki/Lehmer%27s_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/LehmerMahlerMeasureProblem.lean",
+    "module": "FormalConjectures.Wikipedia.LehmerMahlerMeasureProblem"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem",
+      "negated": false,
+      "type": "type_of% @LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem",
+      "negated": true,
+      "type": "\u00ac (type_of% @LehmerMahlerMeasureProblem.lehmer_mahler_measure_problem)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,33 @@
+# Restores the Lean toolchain, the checker's tools (comparator, lean4export, landrun) and the built
+# .lake directory (Mathlib and the vendored statements) from the caches that warm-cache.yml writes
+# on the default branch. Restore only: nothing here can write a cache.
+name: lean-env
+description: Restore the Lean toolchain, tools and .lake from the warm-cache caches
+runs:
+  using: composite
+  steps:
+    - name: Free disk space (the caches unpack to about 12 GB)
+      shell: bash
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+        df -h /
+    - name: Restore the toolchain and tools
+      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      with:
+        path: ~/.open-tools
+        key: tools-${{ hashFiles('checker/tools.json') }}
+        fail-on-cache-miss: true
+    - name: Restore the built .lake directory
+      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      with:
+        path: .lake
+        key: lake-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'upstream/**', 'statements/**', 'checker/answercheck/**', 'checker/testproblems/**', 'checker/tools.json') }}
+        fail-on-cache-miss: true
+    - name: Set up the toolchain and the sandbox
+      shell: bash
+      run: |
+        echo "LEAN_ROOT=$HOME/.open-tools/lean" >> "$GITHUB_ENV"
+        echo "$HOME/.open-tools/lean/bin" >> "$GITHUB_PATH"
+        command -v bwrap || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends bubblewrap; }
+        # Ubuntu 24.04 blocks unprivileged user namespaces through AppArmor; bubblewrap needs them.
+        sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true

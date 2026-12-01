@@ -1,0 +1,9 @@
+.lake/
+/Challenge.lean
+/Solution.lean
+/Answer.lean
+/AnswerAuditRun.lean
+__pycache__/
+*.pyc
+/.work/
+/comparator.json

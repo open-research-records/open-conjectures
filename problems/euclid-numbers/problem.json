@@ -1,0 +1,35 @@
+{
+  "id": "euclid-numbers",
+  "number": "euclid-numbers",
+  "title": "Infinitely many prime Euclid numbers",
+  "url": "https://en.wikipedia.org/wiki/Euclid_number",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/Euclid.lean",
+    "module": "FormalConjectures.Wikipedia.Euclid"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "EuclidNumbers.infinite_prime_euclid_numbers",
+      "negated": false,
+      "type": "type_of% @EuclidNumbers.infinite_prime_euclid_numbers"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "EuclidNumbers.infinite_prime_euclid_numbers",
+      "negated": true,
+      "type": "\u00ac (type_of% @EuclidNumbers.infinite_prime_euclid_numbers)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

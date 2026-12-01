@@ -1,0 +1,35 @@
+{
+  "id": "graph-isomorphism-in-p",
+  "number": "graph-isomorphism-in-p",
+  "title": "Graph isomorphism is in P",
+  "url": "https://en.wikipedia.org/wiki/Graph_isomorphism_problem",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/GraphIsomorphism.lean",
+    "module": "FormalConjectures.Wikipedia.GraphIsomorphism"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "GraphIsomorphism.isPolyTime_graphIsomorphic",
+      "negated": false,
+      "type": "type_of% @GraphIsomorphism.isPolyTime_graphIsomorphic"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "GraphIsomorphism.isPolyTime_graphIsomorphic",
+      "negated": true,
+      "type": "\u00ac (type_of% @GraphIsomorphism.isPolyTime_graphIsomorphic)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "perfect-cuboid",
+  "number": "perfect-cuboid",
+  "title": "Existence of a perfect cuboid",
+  "url": "https://en.wikipedia.org/wiki/Euler_brick",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/EulerBrick.lean",
+    "module": "FormalConjectures.Wikipedia.EulerBrick"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "EulerBrick.perfect_euler_brick_existence",
+      "negated": false,
+      "type": "type_of% @EulerBrick.perfect_euler_brick_existence"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "EulerBrick.perfect_euler_brick_existence",
+      "negated": true,
+      "type": "\u00ac (type_of% @EulerBrick.perfect_euler_brick_existence)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

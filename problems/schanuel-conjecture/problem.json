@@ -1,0 +1,35 @@
+{
+  "id": "schanuel-conjecture",
+  "number": "schanuel-conjecture",
+  "title": "Schanuel's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Schanuel%27s_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/Schanuel.lean",
+    "module": "FormalConjectures.Wikipedia.Schanuel"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Schanuel.schanuel_conjecture",
+      "negated": false,
+      "type": "type_of% @Schanuel.schanuel_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Schanuel.schanuel_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @Schanuel.schanuel_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

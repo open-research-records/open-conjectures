@@ -1,0 +1,35 @@
+{
+  "id": "bloch-constant",
+  "number": "bloch-constant",
+  "title": "The exact Bloch constant",
+  "url": "https://en.wikipedia.org/wiki/Bloch%27s_theorem_(complex_analysis)",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/Bloch.lean",
+    "module": "FormalConjectures.Wikipedia.Bloch"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Bloch.blochConstant_exact_value",
+      "negated": false,
+      "type": "type_of% @Bloch.blochConstant_exact_value"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Bloch.blochConstant_exact_value",
+      "negated": true,
+      "type": "\u00ac (type_of% @Bloch.blochConstant_exact_value)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

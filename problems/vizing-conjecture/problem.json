@@ -1,0 +1,35 @@
+{
+  "id": "vizing-conjecture",
+  "number": "vizing-conjecture",
+  "title": "Vizing's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Vizing%27s_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/VizingConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.VizingConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "VizingConjecture.vizing_conjecture",
+      "negated": false,
+      "type": "type_of% @VizingConjecture.vizing_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "VizingConjecture.vizing_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @VizingConjecture.vizing_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

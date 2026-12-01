@@ -1,0 +1,35 @@
+{
+  "id": "sic-povm-dimension-56",
+  "number": "sic-povm-dimension-56",
+  "title": "A SIC-POVM in dimension 56",
+  "url": "https://oqp.iqoqi.oeaw.ac.at/sic-povms-and-zauners-conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/OpenQuantumProblems/23.lean",
+    "module": "FormalConjectures.OpenQuantumProblems.23"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "OpenQuantumProblem23.hasSICPOVM_56",
+      "negated": false,
+      "type": "type_of% @OpenQuantumProblem23.hasSICPOVM_56"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "OpenQuantumProblem23.hasSICPOVM_56",
+      "negated": true,
+      "type": "\u00ac (type_of% @OpenQuantumProblem23.hasSICPOVM_56)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

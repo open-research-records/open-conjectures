@@ -1,0 +1,35 @@
+{
+  "id": "vaught-conjecture",
+  "number": "vaught-conjecture",
+  "title": "Vaught's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Vaught_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/VaughtConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.VaughtConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "VaughtConjecture.vaught_conjecture",
+      "negated": false,
+      "type": "type_of% @VaughtConjecture.vaught_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "VaughtConjecture.vaught_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @VaughtConjecture.vaught_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

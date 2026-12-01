@@ -1,0 +1,35 @@
+{
+  "id": "cerny-conjecture",
+  "number": "cerny-conjecture",
+  "title": "Cerny's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Synchronizing_word",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/CernyConjecture.lean",
+    "module": "FormalConjectures.Wikipedia.CernyConjecture"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "CernyConjecture.cerny_conjecture",
+      "negated": false,
+      "type": "type_of% @CernyConjecture.cerny_conjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "CernyConjecture.cerny_conjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @CernyConjecture.cerny_conjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

@@ -1,0 +1,35 @@
+{
+  "id": "union-closed-sets",
+  "number": "union-closed-sets",
+  "title": "The union-closed sets conjecture (Frankl)",
+  "url": "https://en.wikipedia.org/wiki/Union-closed_sets_conjecture",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/UnionClosed.lean",
+    "module": "FormalConjectures.Wikipedia.UnionClosed"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "UnionClosed.union_closed",
+      "negated": false,
+      "type": "type_of% @UnionClosed.union_closed"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "UnionClosed.union_closed",
+      "negated": true,
+      "type": "\u00ac (type_of% @UnionClosed.union_closed)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}

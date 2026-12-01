@@ -1,0 +1,15 @@
+This repository vendors files from formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures), Copyright 2025-2026 The Formal Conjectures
+Authors, licensed under the Apache License, Version 2.0 (upstream/LICENSE).
+
+Source commit: 0cad5b952cd6db11cf9d9b0e014a4d692553e882 (2026-12-01).
+
+Vendored: FormalConjecturesUtil and FormalConjecturesForMathlib (the two libraries every statement
+imports), and the problem files under FormalConjectures/ that problems/*/problem.json name or that
+those files transitively import, at their original paths under upstream/. The files are unchanged,
+licence headers included. lake-manifest.json is formal-conjectures' manifest at the same commit with
+the package name changed.
+
+The problem selection (which of formal-conjectures' open statements are listed here), the ids, the
+titles and the reference URLs are this repository's own; problems/*/problem.json records the
+upstream theorem and module each one checks.

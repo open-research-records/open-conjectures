@@ -1,0 +1,35 @@
+{
+  "id": "hadamard-conjecture",
+  "number": "hadamard-conjecture",
+  "title": "Hadamard's conjecture",
+  "url": "https://en.wikipedia.org/wiki/Hadamard_matrix",
+  "status": {
+    "value": "open",
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882"
+  },
+  "statement": {
+    "source": "google-deepmind/formal-conjectures",
+    "commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+    "file": "upstream/FormalConjectures/Wikipedia/Hadamard.lean",
+    "module": "FormalConjectures.Wikipedia.Hadamard"
+  },
+  "targets": [
+    {
+      "theorem": "solution",
+      "kind": "proof",
+      "upstream": "Hadamard.HadamardConjecture",
+      "negated": false,
+      "type": "type_of% @Hadamard.HadamardConjecture"
+    },
+    {
+      "theorem": "disproof",
+      "kind": "disproof",
+      "upstream": "Hadamard.HadamardConjecture",
+      "negated": true,
+      "type": "\u00ac (type_of% @Hadamard.HadamardConjecture)"
+    }
+  ],
+  "accepts_negation": true,
+  "note": ""
+}
