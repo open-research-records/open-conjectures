@@ -33,7 +33,9 @@ def test_each_statement_is_the_vendored_one(p):
     path = REPO_ROOT / p["statement"]["file"]
     assert path.is_file(), path
     rel = path.relative_to(UPSTREAM).with_suffix("")
-    assert p["statement"]["module"] == str(rel).replace("/", ".")
+    # Lake reads a numeric (or dotted) path component as a quoted identifier: 35.lean is «35».
+    parts = ["«" + part + "»" if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", part) else part for part in rel.parts]
+    assert p["statement"]["module"] == ".".join(parts)
     text = path.read_text()
     for t in p["targets"]:
         name = t["upstream"].split(".")[-1]
