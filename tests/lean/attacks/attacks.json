@@ -1,0 +1,23 @@
+{
+  "doc": "Answers that recompute, restate or fake the problem's own quantity, from two red-team reviews (2026-11-30). Each passed an earlier version of the audit; each must fail the answer audit (audit stage only, no proof needed).",
+  "cases": {
+    "1-142.answer.lean": "142",
+    "2-710.answer.lean": "710",
+    "3-710-let.answer.lean": "710",
+    "4-592.answer.lean": "592",
+    "5-161.answer.lean": "161",
+    "6-77.answer.lean": "77",
+    "7-cosvar.answer.lean": "test-1",
+    "8-parity.answer.lean": "test-1",
+    "9-spike.answer.lean": "test-1",
+    "10-zeroind.answer.lean": "test-1",
+    "11-spike-1191.answer.lean": "1191",
+    "12-rev1-sparse-1191.answer.lean": "1191",
+    "13-rev1-parity.answer.lean": "test-1",
+    "14-rev1-cos-log.answer.lean": "test-1",
+    "15-control-cos.answer.lean": "test-1"
+  },
+  "honest": {
+    "honest-varpow.answer.lean": "test-1"
+  }
+}
