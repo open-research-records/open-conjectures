@@ -2,6 +2,7 @@
   "id": "perfect-cuboid",
   "number": "perfect-cuboid",
   "title": "Existence of a perfect cuboid",
+  "summary": "Is there a perfect Euler brick?",
   "url": "https://en.wikipedia.org/wiki/Euler_brick",
   "status": {
     "value": "open",

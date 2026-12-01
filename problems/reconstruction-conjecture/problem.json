@@ -2,6 +2,7 @@
   "id": "reconstruction-conjecture",
   "number": "reconstruction-conjecture",
   "title": "The reconstruction conjecture",
+  "summary": "The reconstruction conjecture (Kelly [Ke57], Ulam [Ul60]). Every finite simple graph on at least three vertices is determined up to isomorphism by its deck of vertex-deleted subgraphs: any two hypomorphic graphs on at least three vertices are isomorphic.",
   "url": "https://en.wikipedia.org/wiki/Reconstruction_conjecture",
   "status": {
     "value": "open",

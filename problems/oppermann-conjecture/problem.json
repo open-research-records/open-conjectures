@@ -2,6 +2,7 @@
   "id": "oppermann-conjecture",
   "number": "oppermann-conjecture",
   "title": "Oppermann's conjecture, part i",
+  "summary": "For every integer x \\ge 2 there exists a prime between x(x-1) and x^2.",
   "url": "https://en.wikipedia.org/wiki/Oppermann%27s_conjecture",
   "status": {
     "value": "open",

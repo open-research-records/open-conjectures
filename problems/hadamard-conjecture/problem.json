@@ -2,6 +2,7 @@
   "id": "hadamard-conjecture",
   "number": "hadamard-conjecture",
   "title": "Hadamard's conjecture",
+  "summary": "There exists a Hadamard matrix for all n = 4k.",
   "url": "https://en.wikipedia.org/wiki/Hadamard_matrix",
   "status": {
     "value": "open",

@@ -2,6 +2,7 @@
   "id": "odd-perfect-number",
   "number": "odd-perfect-number",
   "title": "No odd perfect number",
+  "summary": "Odd Perfect Number Conjecture. The Odd Perfect Number Conjecture states that all perfect numbers are even. Reference: Wikipedia",
   "url": "https://en.wikipedia.org/wiki/Perfect_number",
   "status": {
     "value": "open",

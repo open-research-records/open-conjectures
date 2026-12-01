@@ -2,6 +2,7 @@
   "id": "jacobian-conjecture",
   "number": "jacobian-conjecture",
   "title": "The Jacobian conjecture in dimension 2",
+  "summary": "Does the Jacobian conjecture hold in the two variable case?",
   "url": "https://en.wikipedia.org/wiki/Jacobian_conjecture",
   "status": {
     "value": "open",

@@ -2,6 +2,7 @@
   "id": "wieferich-primes",
   "number": "wieferich-primes",
   "title": "Infinitely many Wieferich primes",
+  "summary": "There are infinitely many Wieferich primes.",
   "url": "https://en.wikipedia.org/wiki/Wieferich_prime",
   "status": {
     "value": "open",

@@ -2,6 +2,7 @@
   "id": "euclid-numbers",
   "number": "euclid-numbers",
   "title": "Infinitely many prime Euclid numbers",
+  "summary": "It is not known whether there is an infinite number of prime Euclid numbers.",
   "url": "https://en.wikipedia.org/wiki/Euclid_number",
   "status": {
     "value": "open",

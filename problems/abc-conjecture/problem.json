@@ -2,6 +2,7 @@
   "id": "abc-conjecture",
   "number": "abc-conjecture",
   "title": "The abc conjecture",
+  "summary": "For every positive real number \u03b5, there exist only finitely many triples (a, b, c) of coprime positive integers, with a + b = c, such that c > rad(abc)^(1+\u03b5)",
   "url": "https://en.wikipedia.org/wiki/Abc_conjecture",
   "status": {
     "value": "open",

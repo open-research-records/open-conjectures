@@ -2,6 +2,7 @@
   "id": "union-closed-sets",
   "number": "union-closed-sets",
   "title": "The union-closed sets conjecture (Frankl)",
+  "summary": "For every finite union-closed family of sets, other than the family containing only the empty set, there exists an element that belongs to at least half of the sets in the family.",
   "url": "https://en.wikipedia.org/wiki/Union-closed_sets_conjecture",
   "status": {
     "value": "open",

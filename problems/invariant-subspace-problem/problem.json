@@ -2,6 +2,7 @@
   "id": "invariant-subspace-problem",
   "number": "invariant-subspace-problem",
   "title": "The invariant subspace problem",
+  "summary": "Show that every bounded linear operator T : H \u2192 H on a separable Hilbert space H of dimension at least 2 has a non-trivial closed T-invariant subspace: a closed linear subspace W of H, which is different from H and from {0}, such that T ( W ) \u2282 W. One needs the assumption that the dimension of H is at least 2 because otherwise any subspace would be either H or {0}.",
   "url": "https://en.wikipedia.org/wiki/Invariant_subspace_problem",
   "status": {
     "value": "open",

@@ -1,10 +1,3 @@
-Every tree admits a graceful labeling.
-
-A graceful labeling of a tree $T$ with $m$ edges is an injective map $f : V \to \{0, \dots, m\}$
-such that the multiset of absolute differences $|f(u) - f(v)|$ over edges $\{u,v\}$ of $T$
-equals $\{1, \dots, m\}$.
-
-@[category research open, AMS 5]
 theorem graceful_tree_conjecture {V : Type*} [Fintype V] [DecidableEq V]
     (T : SimpleGraph V) [DecidableRel T.Adj] (hT : T.IsTree) :
     let m := T.edgeFinset.card

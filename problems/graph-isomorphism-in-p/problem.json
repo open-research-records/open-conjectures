@@ -2,6 +2,7 @@
   "id": "graph-isomorphism-in-p",
   "number": "graph-isomorphism-in-p",
   "title": "Graph isomorphism is in P",
+  "summary": "The graph isomorphism problem: Can it be decided in polynomial time whether two finite simple graphs are isomorphic? The input is encoded by BitstringEncoding: the number of vertices n in binary, then each graph as its finite set of vertices together with its finite set of edges.",
   "url": "https://en.wikipedia.org/wiki/Graph_isomorphism_problem",
   "status": {
     "value": "open",

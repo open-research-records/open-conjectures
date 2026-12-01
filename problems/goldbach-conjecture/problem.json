@@ -2,6 +2,7 @@
   "id": "goldbach-conjecture",
   "number": "goldbach-conjecture",
   "title": "Goldbach's conjecture",
+  "summary": "Can every even integer greater than 2 be written as the sum of two primes?",
   "url": "https://en.wikipedia.org/wiki/Goldbach%27s_conjecture",
   "status": {
     "value": "open",

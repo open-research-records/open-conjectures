@@ -2,6 +2,7 @@
   "id": "inscribed-square-problem",
   "number": "inscribed-square-problem",
   "title": "The inscribed square problem",
+  "summary": "Inscribed square problem Does every Jordan curve admit an inscribed square?",
   "url": "https://en.wikipedia.org/wiki/Inscribed_square_problem",
   "status": {
     "value": "open",

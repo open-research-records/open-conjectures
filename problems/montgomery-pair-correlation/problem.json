@@ -2,6 +2,7 @@
   "id": "montgomery-pair-correlation",
   "number": "montgomery-pair-correlation",
   "title": "Montgomery's pair correlation conjecture",
+  "summary": "Montgomery's Pair Correlation Conjecture (1973): given RiemannHypothesis, for every 0 < \\alpha < \\beta, the normalized pair count of critical-line zeros of \\zeta(s) in (0, T] with normalized spacing in [\\alpha, \\beta] converges to \\int_\\alpha^\\beta \\left(1 - \\operatorname{sinc}(\\pi u)^2\\right) du as T \\to \\infty.",
   "url": "https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture",
   "status": {
     "value": "open",

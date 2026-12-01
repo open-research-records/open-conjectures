@@ -2,6 +2,7 @@
   "id": "weighing-matrix-conjecture",
   "number": "weighing-matrix-conjecture",
   "title": "The uniform weighing matrix conjecture",
+  "summary": "Weighing matrix conjecture (Wallis 1972; Geramita\u2013Seberry [GS79]): for every positive integer m \\ge 1 and every weight 0 \\le w \\le 4m, there exists a weighing matrix W(4m, w) of order 4m and weight w.",
   "url": "https://en.wikipedia.org/wiki/Weighing_matrix",
   "status": {
     "value": "open",

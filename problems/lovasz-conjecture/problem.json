@@ -2,6 +2,7 @@
   "id": "lovasz-conjecture",
   "number": "lovasz-conjecture",
   "title": "Lovasz's conjecture",
+  "summary": "Lov\u00e1sz's conjecture (1970). Every finite connected vertex-transitive graph has a Hamiltonian path.",
   "url": "https://en.wikipedia.org/wiki/Lov%C3%A1sz_conjecture",
   "status": {
     "value": "open",

@@ -2,6 +2,7 @@
   "id": "legendre-conjecture",
   "number": "legendre-conjecture",
   "title": "Legendre's conjecture",
+  "summary": "Does there always exist at least one prime between consecutive perfect squares?",
   "url": "https://en.wikipedia.org/wiki/Legendre%27s_conjecture",
   "status": {
     "value": "open",

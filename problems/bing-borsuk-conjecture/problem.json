@@ -2,6 +2,7 @@
   "id": "bing-borsuk-conjecture",
   "number": "bing-borsuk-conjecture",
   "title": "The Bing-Borsuk conjecture",
+  "summary": "The Bing-Borsuk Conjecture: every n-dimensional homogeneous absolute neighborhood retract is a topological n-manifold. A topological space X is an n-dimensional manifold when T2Space X \u2227 Nonempty (ChartedSpace (Fin n \u2192 \u211d) X). The hypothesis [MetrizableSpace X] implies T2Space X so this does not appear in the conclusion.",
   "url": "https://en.wikipedia.org/wiki/Bing%E2%80%93Borsuk_conjecture",
   "status": {
     "value": "open",

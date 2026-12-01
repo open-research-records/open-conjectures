@@ -2,6 +2,7 @@
   "id": "twin-primes",
   "number": "twin-primes",
   "title": "Twin prime conjecture",
+  "summary": "Are there infinitely many primes p such that p + 2 is prime?",
   "url": "https://en.wikipedia.org/wiki/Twin_prime",
   "status": {
     "value": "open",

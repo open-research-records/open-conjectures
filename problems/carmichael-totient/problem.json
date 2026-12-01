@@ -2,6 +2,7 @@
   "id": "carmichael-totient",
   "number": "carmichael-totient",
   "title": "Carmichael's totient conjecture",
+  "summary": "Carmichael's totient function conjecture: For every positive natural number n, there exists a natural number m with m \u2260 n, such that \u03c6(n) = \u03c6(m).",
   "url": "https://en.wikipedia.org/wiki/Carmichael%27s_totient_function_conjecture",
   "status": {
     "value": "open",

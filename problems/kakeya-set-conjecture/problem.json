@@ -2,6 +2,7 @@
   "id": "kakeya-set-conjecture",
   "number": "kakeya-set-conjecture",
   "title": "The Kakeya set conjecture",
+  "summary": "The Kakeya set conjecture: Kakeya sets in \\mathbb{R}^n have Hausdorff dimension n.",
   "url": "https://en.wikipedia.org/wiki/Kakeya_set",
   "status": {
     "value": "open",

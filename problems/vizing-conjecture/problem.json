@@ -2,6 +2,7 @@
   "id": "vizing-conjecture",
   "number": "vizing-conjecture",
   "title": "Vizing's conjecture",
+  "summary": "Vizing's conjecture (1968). For all finite simple graphs G and H, the domination number of the Cartesian (box) product satisfies \\gamma(G \\,\\square\\, H) \\ge \\gamma(G)\\,\\gamma(H).",
   "url": "https://en.wikipedia.org/wiki/Vizing%27s_conjecture",
   "status": {
     "value": "open",

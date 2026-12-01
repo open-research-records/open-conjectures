@@ -2,6 +2,7 @@
   "id": "cerny-conjecture",
   "number": "cerny-conjecture",
   "title": "Cerny's conjecture",
+  "summary": "\u010cern\u00fd Conjecture: Every synchronizing DFA with n states admits a synchronizing word of length at most (n - 1)^2.",
   "url": "https://en.wikipedia.org/wiki/Synchronizing_word",
   "status": {
     "value": "open",

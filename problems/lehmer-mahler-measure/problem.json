@@ -2,6 +2,7 @@
   "id": "lehmer-mahler-measure",
   "number": "lehmer-mahler-measure",
   "title": "Lehmer's Mahler measure problem",
+  "summary": "Let M(f) denote the Mahler measure of f. There exists a constant \u03bc>1 such that for any f(x)\u2208\u2124[x], M(f)>1 \u2192 M(f)\u2265\u03bc. That is, lehmerConstant > 1.",
   "url": "https://en.wikipedia.org/wiki/Lehmer%27s_conjecture",
   "status": {
     "value": "open",

@@ -2,6 +2,7 @@
   "id": "curling-number-conjecture",
   "number": "curling-number-conjecture",
   "title": "The curling number conjecture",
+  "summary": "Starting from any nonempty finite integer sequence, repeatedly appending its curling number eventually gives a sequence with curling number 1 [Chaffin and Sloane, Conjecture 1].",
   "url": "https://arxiv.org/abs/0912.2382",
   "status": {
     "value": "open",

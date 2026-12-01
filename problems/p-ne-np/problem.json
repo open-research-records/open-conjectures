@@ -2,6 +2,7 @@
   "id": "p-ne-np",
   "number": "p-ne-np",
   "title": "P is not NP",
+  "summary": "P \u2260 NP: The conjecture that the complexity classes P and NP are not equal.",
   "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem",
   "status": {
     "value": "open",

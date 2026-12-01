@@ -2,6 +2,7 @@
   "id": "ame-8-4",
   "number": "ame-8-4",
   "title": "An AME(8,4) state",
+  "summary": "Open benchmark statement: does an \\mathrm{AME}(8,4) state exist?",
   "url": "https://oqp.iqoqi.oeaw.ac.at/existence-of-absolutely-maximally-entangled-pure-states",
   "status": {
     "value": "open",

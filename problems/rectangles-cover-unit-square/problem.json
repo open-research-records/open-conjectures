@@ -2,6 +2,7 @@
   "id": "rectangles-cover-unit-square",
   "number": "rectangles-cover-unit-square",
   "title": "Rectangles covering the unit square",
+  "summary": "Can a unit square be covered by rectangles of width 1 / (n + 1) and height 1 / (n + 2)?",
   "url": "https://mathoverflow.net/q/34145",
   "status": {
     "value": "open",
