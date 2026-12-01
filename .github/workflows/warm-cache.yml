@@ -12,6 +12,7 @@ on:
       - lake-manifest.json
       - lakefile.toml
       - upstream/**
+      - problems/**
       - checker/**
       - tests/lean/**
       - .github/workflows/warm-cache.yml
